@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Procedure &amp; Function Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        nav { background: #2c3e50; padding: 12px 20px; border-radius: 6px; margin-bottom: 25px; }
+        nav a { color: #ecf0f1; text-decoration: none; margin-right: 18px; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+        h1, h2 { color: #2c3e50; }
+        .demo-block { border: 1px solid #bdc3c7; border-radius: 8px; padding: 20px; margin-bottom: 25px; }
+        .demo-block p.desc { color: #555; font-size: 14px; margin-top: 4px; }
+        form label { display: block; margin-top: 12px; font-weight: bold; }
+        form select, form input { padding: 8px; width: 300px; margin-top: 4px; }
+        form button { margin-top: 16px; padding: 10px 24px; background: #2c3e50; color: white;
+                      border: none; border-radius: 4px; cursor: pointer; font-size: 15px; }
+        form button:hover { background: #1a252f; }
+        .result { margin-top: 14px; padding: 12px 16px; border-radius: 4px; font-weight: bold; }
+        .result-ok { background: #d5f5e3; color: #1e8449; }
+        .result-err { background: #fadbd8; color: #c0392b; }
+        .fn-inline { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+        .fn-inline select, .fn-inline button { margin-top: 0; }
+    </style>
+</head>
+<body>
+    <nav><a href="/">Home</a> <a href="/airports">Airports</a> <a href="/airlines">Airlines</a> <a href="/passengers">Passengers</a> <a href="/flights">Flights</a> <a href="/employees">Employees</a> <a href="/service_requests">Service Requests</a> <a href="/queries">Queries</a> <a href="/audit_log">Audit Log</a> <a href="/procedure_demo">Procedure &amp; Function</a></nav>
+
+    <h1>Stored Procedure &amp; Function Demo</h1>
+
+    <!-- PROCEDURE -->
+    <div class="demo-block">
+        <h2>Stored Procedure: sp_UpdateRequestStatus</h2>
+        <p class="desc">Updates the status of a service request by its Request_ID. Takes two input parameters:
+            the request ID and the new status string. Raises an error if the request does not exist.
+            This also fires <strong>trg_after_request_update</strong>, which logs the change in the Audit Log.</p>
+
+        <form method="POST">
+            <label>Select Service Request</label>
+            <select name="Request_ID" required>
+                {% for r in requests_list %}
+                <option value="{{ r[0] }}">ID {{ r[0] }}: {{ r[1] }} ({{ r[2] }})</option>
+                {% endfor %}
+            </select>
+
+            <label>New Status</label>
+            <select name="New_Status" required>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+            </select>
+
+            <br><button type="submit">Call Procedure</button>
+        </form>
+
+        {% if proc_result %}
+        <div class="result {{ 'result-err' if 'Error' in proc_result else 'result-ok' }}">
+            {{ proc_result }}
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- FUNCTION -->
+    <div class="demo-block">
+        <h2>Function: fn_CountRequestsByAirport</h2>
+        <p class="desc">Returns the total number of service requests for a given airport code.
+            Takes one input parameter (Airport_Code) and returns an INT count.</p>
+
+        <form method="GET">
+            <div class="fn-inline">
+                <select name="fn_airport" required>
+                    <option value="">-- Select Airport --</option>
+                    {% for code in airport_codes %}
+                    <option value="{{ code }}" {% if fn_code == code %}selected{% endif %}>{{ code }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit">Call Function</button>
+            </div>
+        </form>
+
+        {% if fn_result is not none and fn_code %}
+        <div class="result result-ok">
+            fn_CountRequestsByAirport('{{ fn_code }}') = {{ fn_result }}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

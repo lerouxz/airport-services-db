@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Service Request</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        nav { background: #2c3e50; padding: 12px 20px; border-radius: 6px; margin-bottom: 25px; }
+        nav a { color: #ecf0f1; text-decoration: none; margin-right: 18px; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        form label { display: block; margin-top: 12px; font-weight: bold; }
+        form input, form select { padding: 8px; width: 300px; margin-top: 4px; }
+        form button { margin-top: 16px; padding: 10px 24px; background: #2c3e50; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 15px; }
+    </style>
+</head>
+<body>
+    <nav><a href="/">Home</a> <a href="/airports">Airports</a> <a href="/airlines">Airlines</a> <a href="/passengers">Passengers</a> <a href="/flights">Flights</a> <a href="/employees">Employees</a> <a href="/service_requests">Service Requests</a> <a href="/queries">Queries</a> <a href="/audit_log">Audit Log</a> <a href="/procedure_demo">Procedure &amp; Function</a></nav>
+    <h1>Edit Service Request #{{ sr[0] }}</h1>
+    {# sr indices: 0=Request_ID, 1=Service_Name, 2=Request_Status, 3=Created_At,
+       4=Flight_Number, 5=Flight_Date, 6=Passenger_ID, 7=Employee_ID, 8=Airline_ID, 9=Airport_ID #}
+    <form method="POST">
+        <label>Service Name</label>
+        <select name="Service_Name" required>
+            <option value="Wheelchair" {% if sr[1] == 'Wheelchair' %}selected{% endif %}>Wheelchair</option>
+            <option value="Blind Assistance" {% if sr[1] == 'Blind Assistance' %}selected{% endif %}>Blind Assistance</option>
+            <option value="Mobility Cart" {% if sr[1] == 'Mobility Cart' %}selected{% endif %}>Mobility Cart</option>
+            <option value="Language Support" {% if sr[1] == 'Language Support' %}selected{% endif %}>Language Support</option>
+        </select>
+
+        <label>Status</label>
+        <select name="Request_Status" required>
+            <option value="Pending" {% if sr[2] == 'Pending' %}selected{% endif %}>Pending</option>
+            <option value="In Progress" {% if sr[2] == 'In Progress' %}selected{% endif %}>In Progress</option>
+            <option value="Completed" {% if sr[2] == 'Completed' %}selected{% endif %}>Completed</option>
+            <option value="Cancelled" {% if sr[2] == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+        </select>
+
+        <label>Flight</label>
+        <select name="Flight_Number" id="flight_select" required onchange="document.getElementById('flight_date').value=this.options[this.selectedIndex].dataset.date">
+            {% for f in flights %}
+            <option value="{{ f[0] }}" data-date="{{ f[1] }}" {% if f[0] == sr[4] and f[1]|string == sr[5]|string %}selected{% endif %}>{{ f[0] }} — {{ f[1] }}</option>
+            {% endfor %}
+        </select>
+        <input type="hidden" name="Flight_Date" id="flight_date" value="{{ sr[5] }}">
+
+        <label>Passenger</label>
+        <select name="Passenger_ID" required>
+            {% for p in passengers %}
+            <option value="{{ p[0] }}" {% if p[0] == sr[6] %}selected{% endif %}>{{ p[1] }} {{ p[2] }} (ID: {{ p[0] }})</option>
+            {% endfor %}
+        </select>
+
+        <label>Employee</label>
+        <select name="Employee_ID">
+            <option value="">-- None (Unassigned) --</option>
+            {% for e in employees %}
+            <option value="{{ e[0] }}" {% if e[0] == sr[7] %}selected{% endif %}>{{ e[1] }} {{ e[2] }} (ID: {{ e[0] }})</option>
+            {% endfor %}
+        </select>
+
+        <label>Airline</label>
+        <select name="Airline_ID" required>
+            {% for a in airlines %}
+            <option value="{{ a[0] }}" {% if a[0] == sr[8] %}selected{% endif %}>{{ a[1] }} (ID: {{ a[0] }})</option>
+            {% endfor %}
+        </select>
+
+        <label>Airport</label>
+        <select name="Airport_ID" required>
+            {% for a in airports %}
+            <option value="{{ a[0] }}" {% if a[0] == sr[9] %}selected{% endif %}>{{ a[1] }} (ID: {{ a[0] }})</option>
+            {% endfor %}
+        </select>
+
+        <br><button type="submit">Save Changes</button>
+    </form>
+</body>
+</html>

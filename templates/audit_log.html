@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Audit Log</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        nav { background: #2c3e50; padding: 12px 20px; border-radius: 6px; margin-bottom: 25px; }
+        nav a { color: #ecf0f1; text-decoration: none; margin-right: 18px; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        .info { background: #d5f5e3; border-left: 4px solid #27ae60; padding: 12px 16px; margin-bottom: 20px; border-radius: 4px; font-size: 14px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 15px; }
+        th, td { border: 1px solid #bdc3c7; padding: 10px 14px; text-align: left; }
+        th { background: #2c3e50; color: white; }
+        tr:nth-child(even) { background: #f2f2f2; }
+        .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; color: white; }
+        .badge-insert { background: #27ae60; }
+        .badge-update { background: #2980b9; }
+        .badge-delete { background: #c0392b; }
+    </style>
+</head>
+<body>
+    <nav><a href="/">Home</a> <a href="/airports">Airports</a> <a href="/airlines">Airlines</a> <a href="/passengers">Passengers</a> <a href="/flights">Flights</a> <a href="/employees">Employees</a> <a href="/service_requests">Service Requests</a> <a href="/queries">Queries</a> <a href="/audit_log">Audit Log</a> <a href="/procedure_demo">Procedure &amp; Function</a></nav>
+
+    <h1>Service Request Audit Log</h1>
+    <div class="info">
+        <strong>Trigger Showcase:</strong> This table is populated automatically by two triggers:<br>
+        &bull; <strong>trg_after_request_insert</strong> &mdash; logs every new service request creation.<br>
+        &bull; <strong>trg_after_request_update</strong> &mdash; logs every status change on a service request.<br>
+        A third trigger (<strong>trg_before_request_insert_check</strong>) blocks creation of service requests for cancelled flights &mdash; try adding a request for flight DL789 on 2026-04-22 to see it in action.
+    </div>
+
+    <table>
+        <tr><th>Log ID</th><th>Request ID</th><th>Action</th><th>Old Status</th><th>New Status</th><th>Changed At</th><th>Changed By</th></tr>
+        {% for log in logs %}
+        <tr>
+            <td>{{ log[0] }}</td>
+            <td>{{ log[1] }}</td>
+            <td>
+                {% if log[2] == 'INSERT' %}<span class="badge badge-insert">INSERT</span>
+                {% elif log[2] == 'UPDATE' %}<span class="badge badge-update">UPDATE</span>
+                {% else %}<span class="badge badge-delete">{{ log[2] }}</span>{% endif %}
+            </td>
+            <td>{{ log[3] if log[3] else '—' }}</td>
+            <td>{{ log[4] if log[4] else '—' }}</td>
+            <td>{{ log[5] }}</td>
+            <td>{{ log[6] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

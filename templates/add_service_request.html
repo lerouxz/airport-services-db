@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Service Request</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        nav { background: #2c3e50; padding: 12px 20px; border-radius: 6px; margin-bottom: 25px; }
+        nav a { color: #ecf0f1; text-decoration: none; margin-right: 18px; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        form label { display: block; margin-top: 12px; font-weight: bold; }
+        form input, form select { padding: 8px; width: 300px; margin-top: 4px; }
+        form button { margin-top: 16px; padding: 10px 24px; background: #2c3e50; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 15px; }
+        .flash-error { background: #fadbd8; border-left: 4px solid #c0392b; color: #c0392b; padding: 12px 16px; margin-bottom: 16px; border-radius: 4px; font-weight: bold; }
+        .trigger-note { background: #fef9e7; border-left: 4px solid #f39c12; padding: 10px 14px; margin-bottom: 16px; border-radius: 4px; font-size: 13px; color: #7d6608; }
+    </style>
+</head>
+<body>
+    <nav><a href="/">Home</a> <a href="/airports">Airports</a> <a href="/airlines">Airlines</a> <a href="/passengers">Passengers</a> <a href="/flights">Flights</a> <a href="/employees">Employees</a> <a href="/service_requests">Service Requests</a> <a href="/queries">Queries</a> <a href="/audit_log">Audit Log</a> <a href="/procedure_demo">Procedure &amp; Function</a></nav>
+    <h1>Add Service Request</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="flash-error">{{ message }}</div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <div class="trigger-note">
+        <strong>Trigger Demo:</strong> Selecting a cancelled flight (e.g., DL789 — 2026-04-22) will activate
+        <em>trg_before_request_insert_check</em>, which blocks the insert and shows an error.
+    </div>
+
+    <form method="POST">
+        <label>Request ID</label><input type="number" name="Request_ID" required>
+
+        <label>Service Name</label>
+        <select name="Service_Name" required>
+            <option value="Wheelchair">Wheelchair</option>
+            <option value="Blind Assistance">Blind Assistance</option>
+            <option value="Mobility Cart">Mobility Cart</option>
+            <option value="Language Support">Language Support</option>
+        </select>
+
+        <label>Status</label>
+        <select name="Request_Status" required>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+        </select>
+
+        <label>Flight</label>
+        <select name="Flight_Number" id="flight_select" required onchange="document.getElementById('flight_date').value=this.options[this.selectedIndex].dataset.date">
+            {% for f in flights %}
+            <option value="{{ f[0] }}" data-date="{{ f[1] }}">{{ f[0] }} — {{ f[1] }} ({{ f[2] }})</option>
+            {% endfor %}
+        </select>
+        <input type="hidden" name="Flight_Date" id="flight_date">
+
+        <label>Passenger</label>
+        <select name="Passenger_ID" required>
+            {% for p in passengers %}
+            <option value="{{ p[0] }}">{{ p[1] }} {{ p[2] }} (ID: {{ p[0] }})</option>
+            {% endfor %}
+        </select>
+
+        <label>Employee</label>
+        <select name="Employee_ID">
+            <option value="">-- None (Unassigned) --</option>
+            {% for e in employees %}
+            <option value="{{ e[0] }}">{{ e[1] }} {{ e[2] }} (ID: {{ e[0] }})</option>
+            {% endfor %}
+        </select>
+
+        <label>Airline</label>
+        <select name="Airline_ID" required>
+            {% for a in airlines %}
+            <option value="{{ a[0] }}">{{ a[1] }} (ID: {{ a[0] }})</option>
+            {% endfor %}
+        </select>
+
+        <label>Airport</label>
+        <select name="Airport_ID" required>
+            {% for a in airports %}
+            <option value="{{ a[0] }}">{{ a[1] }} (ID: {{ a[0] }})</option>
+            {% endfor %}
+        </select>
+
+        <br><button type="submit">Add Service Request</button>
+    </form>
+    <script>
+        var sel = document.getElementById('flight_select');
+        document.getElementById('flight_date').value = sel.options[sel.selectedIndex].dataset.date;
+    </script>
+</body>
+</html>

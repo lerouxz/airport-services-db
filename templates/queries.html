@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SQL Queries</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        nav { background: #2c3e50; padding: 12px 20px; border-radius: 6px; margin-bottom: 25px; }
+        nav a { color: #ecf0f1; text-decoration: none; margin-right: 18px; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        .query-block { margin-bottom: 35px; border: 1px solid #bdc3c7; border-radius: 8px; padding: 20px; }
+        .query-block h2 { margin-top: 0; color: #2c3e50; font-size: 18px; }
+        .query-block .tag { display: inline-block; background: #2980b9; color: white; padding: 2px 10px;
+                            border-radius: 12px; font-size: 12px; margin-left: 8px; vertical-align: middle; }
+        .query-block p.desc { color: #555; margin: 8px 0 14px 0; font-size: 14px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #bdc3c7; padding: 8px 12px; text-align: left; font-size: 14px; }
+        th { background: #2c3e50; color: white; }
+        tr:nth-child(even) { background: #f2f2f2; }
+        .empty { color: #999; font-style: italic; }
+    </style>
+</head>
+<body>
+    <nav><a href="/">Home</a> <a href="/airports">Airports</a> <a href="/airlines">Airlines</a> <a href="/passengers">Passengers</a> <a href="/flights">Flights</a> <a href="/employees">Employees</a> <a href="/service_requests">Service Requests</a> <a href="/queries">Queries</a> <a href="/audit_log">Audit Log</a> <a href="/procedure_demo">Procedure &amp; Function</a></nav>
+
+    <h1>SQL Queries</h1>
+    <p>The following 5 queries demonstrate joins, aggregations, subqueries, and views on the Airport Services database.</p>
+
+    {% for q in query_data %}
+    <div class="query-block">
+        <h2>Query {{ q.number }}: {{ q.title }} <span class="tag">{{ q.tags }}</span></h2>
+        <p class="desc">{{ q.description }}</p>
+        {% if q.rows %}
+        <table>
+            <tr>
+                {% for col in q.columns %}
+                <th>{{ col }}</th>
+                {% endfor %}
+            </tr>
+            {% for row in q.rows %}
+            <tr>
+                {% for val in row %}
+                <td>{{ val }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p class="empty">No results returned.</p>
+        {% endif %}
+    </div>
+    {% endfor %}
+</body>
+</html>

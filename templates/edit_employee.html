@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Employee</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        nav { background: #2c3e50; padding: 12px 20px; border-radius: 6px; margin-bottom: 25px; }
+        nav a { color: #ecf0f1; text-decoration: none; margin-right: 18px; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        form label { display: block; margin-top: 12px; font-weight: bold; }
+        form input, form select { padding: 8px; width: 300px; margin-top: 4px; }
+        form button { margin-top: 16px; padding: 10px 24px; background: #2c3e50; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 15px; }
+    </style>
+</head>
+<body>
+    <nav><a href="/">Home</a> <a href="/airports">Airports</a> <a href="/airlines">Airlines</a> <a href="/passengers">Passengers</a> <a href="/flights">Flights</a> <a href="/employees">Employees</a> <a href="/service_requests">Service Requests</a> <a href="/queries">Queries</a> <a href="/audit_log">Audit Log</a> <a href="/procedure_demo">Procedure &amp; Function</a></nav>
+    <h1>Edit Employee</h1>
+    <form method="POST">
+        <label>First Name</label><input type="text" name="First_Name" value="{{ employee[1] }}" required>
+        <label>Last Name</label><input type="text" name="Last_Name" value="{{ employee[2] }}" required>
+        <label>Role</label><input type="text" name="Role" value="{{ employee[3] }}" required>
+        <label>Airport</label>
+        <select name="Airport_ID" required>
+            {% for a in airports %}
+            <option value="{{ a[0] }}" {% if a[0] == employee[4] %}selected{% endif %}>{{ a[1] }} (ID: {{ a[0] }})</option>
+            {% endfor %}
+        </select>
+        <br><button type="submit">Save Changes</button>
+    </form>
+</body>
+</html>

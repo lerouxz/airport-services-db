@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Airport Services</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        nav { background: #2c3e50; padding: 12px 20px; border-radius: 6px; margin-bottom: 25px; }
+        nav a { color: #ecf0f1; text-decoration: none; margin-right: 18px; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        h2 { color: #2c3e50; margin-top: 30px; }
+        .card-grid { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 20px; }
+        .card { border: 1px solid #bdc3c7; border-radius: 8px; padding: 20px 28px;
+                width: 200px; text-align: center; text-decoration: none; color: #2c3e50; }
+        .card:hover { background: #ecf0f1; }
+        .card h3 { margin: 0 0 6px 0; }
+        .card p { margin: 0; color: #7f8c8d; font-size: 14px; }
+        .card-highlight { border-color: #2980b9; }
+        .card-highlight:hover { background: #d6eaf8; }
+    </style>
+</head>
+<body>
+    <nav><a href="/">Home</a> <a href="/airports">Airports</a> <a href="/airlines">Airlines</a> <a href="/passengers">Passengers</a> <a href="/flights">Flights</a> <a href="/employees">Employees</a> <a href="/service_requests">Service Requests</a> <a href="/queries">Queries</a> <a href="/audit_log">Audit Log</a> <a href="/procedure_demo">Procedure &amp; Function</a></nav>
+
+    <h1>Airport Services Database</h1>
+    <p>Select an entity to view, add, edit, or delete records.</p>
+
+    <h2>CRUD Operations</h2>
+    <div class="card-grid">
+        <a class="card" href="/airports"><h3>Airports</h3><p>Manage airports</p></a>
+        <a class="card" href="/airlines"><h3>Airlines</h3><p>Manage airlines</p></a>
+        <a class="card" href="/passengers"><h3>Passengers</h3><p>Manage passengers</p></a>
+        <a class="card" href="/flights"><h3>Flights</h3><p>Manage flights</p></a>
+        <a class="card" href="/employees"><h3>Employees</h3><p>Manage employees</p></a>
+        <a class="card" href="/service_requests"><h3>Service Requests</h3><p>Manage requests</p></a>
+    </div>
+
+    <h2>SQL Showcase</h2>
+    <div class="card-grid">
+        <a class="card card-highlight" href="/queries"><h3>5 SQL Queries</h3><p>Joins, aggregations, subqueries &amp; views</p></a>
+        <a class="card card-highlight" href="/audit_log"><h3>Audit Log</h3><p>Trigger-generated log entries</p></a>
+        <a class="card card-highlight" href="/procedure_demo"><h3>Procedure &amp; Function</h3><p>sp_UpdateRequestStatus &amp; fn_CountRequestsByAirport</p></a>
+    </div>
+</body>
+</html>

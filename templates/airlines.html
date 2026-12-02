@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Airlines</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        nav { background: #2c3e50; padding: 12px 20px; border-radius: 6px; margin-bottom: 25px; }
+        nav a { color: #ecf0f1; text-decoration: none; margin-right: 18px; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+        h1 { color: #2c3e50; }
+        table { border-collapse: collapse; width: 100%; margin-top: 15px; }
+        th, td { border: 1px solid #bdc3c7; padding: 10px 14px; text-align: left; }
+        th { background: #2c3e50; color: white; }
+        tr:nth-child(even) { background: #f2f2f2; }
+        a.btn { display: inline-block; padding: 6px 14px; background: #2c3e50; color: white;
+                text-decoration: none; border-radius: 4px; margin: 4px 2px; font-size: 13px; }
+        a.btn:hover { background: #1a252f; }
+        a.btn-danger { background: #c0392b; }
+        a.btn-danger:hover { background: #96281b; }
+    </style>
+</head>
+<body>
+    <nav><a href="/">Home</a> <a href="/airports">Airports</a> <a href="/airlines">Airlines</a> <a href="/passengers">Passengers</a> <a href="/flights">Flights</a> <a href="/employees">Employees</a> <a href="/service_requests">Service Requests</a> <a href="/queries">Queries</a> <a href="/audit_log">Audit Log</a> <a href="/procedure_demo">Procedure &amp; Function</a></nav>
+
+    <h1>Airlines</h1>
+    <a class="btn" href="/add_airline">+ Add Airline</a>
+
+    <table>
+        <tr>
+            <th>Airline ID</th>
+            <th>Airline Code</th>
+            <th>Actions</th>
+        </tr>
+        {% for a in airlines %}
+        <tr>
+            <td>{{ a[0] }}</td>
+            <td>{{ a[1] }}</td>
+            <td>
+                <a class="btn" href="/edit_airline/{{ a[0] }}">Edit</a>
+                <a class="btn btn-danger" href="/delete_airline/{{ a[0] }}" onclick="return confirm('Delete this airline?')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
