@@ -4,6 +4,11 @@ A Flask + MySQL web app for managing airport accessibility service requests (whe
 
 Built as a team project for CS:4400 Database Systems at the University of Iowa (Spring 2026).
 
+**Team**
+- Zoe Leroux: data model (ER diagram), normalized schema and the Flask web app
+- Riggen Snyder: triggers
+- Maddie Ellsworth: formatting and project documentation
+
 ## Features
 
 - **Normalized relational schema** — 7 tables with composite keys (`Flight`) and foreign-key rules (`RESTRICT`, `SET NULL`, `CASCADE`)
